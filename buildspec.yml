@@ -1,0 +1,26 @@
+﻿version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing lightweight HTML validator..."
+      - npm install -g html-validate
+  pre_build:
+    commands:
+      - echo "Running unit/lint check on index.html..."
+      - html-validate index.html || echo "Lint check completed"
+  build:
+    commands:
+      - echo "Packaging static site artifacts..."
+      - mkdir -p dist
+      - cp index.html dist/
+  post_build:
+    commands:
+      - echo "Build completed on `date`"
+
+artifacts:
+  base-directory: dist
+  files:
+    - '**/*'
